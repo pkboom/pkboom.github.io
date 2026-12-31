@@ -3,33 +3,62 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Keunbae Park, developer in Hamilton</title>
-<meta name="description" content="Keunbae Park makes software that fills in the paperwork for people who work on site.">
+<title>Keunbae Park, software for repeated work</title>
+<meta name="description" content="Keunbae Park is a developer in Hamilton, Ontario, who makes simple software for work that people have to repeat.">
 <style>
-:root { --water: #e4ecef; --ink: #14303c; --quiet: #4b636e; --valve: #00588a; --tag: #f5c83f; }
+:root { --desk: #d9e2e4; --white-copy: #fff; --yellow-copy: #f8e08e; --pink-copy: #f2b8c0; --ink: #1d2a5e; --quiet: #46506f; }
 * { box-sizing: border-box; }
-body { margin: 0; padding: 3rem 1.25rem; background: var(--water); color: var(--ink); font: 1.05rem/1.5 "Avenir Next", "Segoe UI", Roboto, sans-serif; }
-main { max-width: 38rem; margin: 0 auto; }
-h1 { margin: 0; font-size: 1.9rem; line-height: 1.2; }
-h2 { margin: 0; font-size: 1.3rem; }
-p { margin: .5rem 0 0; }
-.intro { color: var(--quiet); }
-.tool { margin: 2rem 0; padding: 1.5rem; background: var(--tag); }
-.tool a { display: inline-block; margin-top: 1rem; padding: .7rem 1.1rem; border-radius: 4px; background: var(--ink); color: #fff; font-weight: 600; text-decoration: none; }
-a { color: var(--valve); }
-:focus-visible { outline: 3px solid var(--valve); outline-offset: 2px; }
+body { margin: 0; background: var(--desk); color: var(--ink); font: 1.125rem/1.55 "Avenir Next", "Segoe UI", Roboto, sans-serif; }
+main { max-width: 46rem; margin: 0 auto; padding: clamp(2.5rem, 8vw, 5.5rem) 1.5rem 4rem; }
+h1, h2, h3, p, ul { margin: 0; padding: 0; }
+h1 { max-width: 13em; font: 700 clamp(2.4rem, 8.5vw, 4.25rem)/1.02 "Avenir Next Condensed", "Roboto Condensed", sans-serif-condensed, "Arial Narrow", sans-serif; letter-spacing: -.01em; text-wrap: balance; }
+.about { max-width: 34em; margin-top: 1.25rem; color: var(--quiet); }
+
+/* A carbonless form pad: the white copy on top, then the yellow and the pink. */
+.pad { position: relative; z-index: 0; margin: 3.5rem 1rem 0 0; padding: 2rem clamp(1.25rem, 5vw, 2.5rem) 2.25rem; }
+.pad::before, .pad::after { content: ""; position: absolute; inset: 0; z-index: -1; transform-origin: top left; }
+.pad::before { background: var(--white-copy); }
+.pad::after { z-index: -2; background: var(--yellow-copy); transform: rotate(.9deg) translate(.5rem, .5rem); box-shadow: .5rem .6rem 0 var(--pink-copy); }
+.pad h2 { padding-bottom: .9rem; border-bottom: 2px dashed var(--ink); font-size: 1.125rem; }
+.pad ul { list-style: none; }
+.pad li { display: grid; grid-template-columns: 1fr auto; gap: .5rem 2rem; align-items: center; padding-top: 1.5rem; }
+.pad li + li { margin-top: 1.5rem; border-top: 1px solid var(--desk); }
+.pad h3 { font-size: 1.4rem; line-height: 1.25; }
+.pad p { margin-top: .35rem; color: var(--quiet); }
+.open { padding: .75rem 1.25rem; background: var(--ink); color: #fff; font-weight: 600; text-decoration: none; white-space: nowrap; }
+.open:hover { text-decoration: underline; }
+
+.ask { margin-top: 5rem; }
+.ask h2 { font-size: 1.4rem; line-height: 1.25; }
+.ask p { max-width: 34em; margin-top: .5rem; }
+.ask a { color: var(--ink); font-weight: 600; }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+@media (max-width: 34rem) { .pad li { grid-template-columns: 1fr; } .open { justify-self: start; margin-top: .75rem; } }
 </style>
 </head>
 <body>
 <main>
-  <h1>Keunbae Park</h1>
-  <p class="intro">I'm a developer in Hamilton, Ontario. I make software that fills in the paperwork for people who work on site.</p>
-  <section class="tool">
-    <h2>Hamilton Backflow Form</h2>
-    <p>For backflow testers. Enter the test on your phone or computer, and print Hamilton's own form, ready to sign. Your first 3 reports are free, with no sign-up.</p>
-    <a href="/hamilton-backflow-form/">Open the form</a>
+  <h1>Software for the work you keep repeating</h1>
+  <p class="about">I'm Keunbae Park, a developer in Hamilton, Ontario. I look for jobs that people have to do again and again, and make simple tools that save them the retyping.</p>
+
+  <section class="pad">
+    <h2>Ready to use</h2>
+    <ul>
+      <!-- Add one <li> for each new tool. -->
+      <li>
+        <div>
+          <h3>Hamilton Backflow Form</h3>
+          <p>For backflow testers. Enter a test once, and print the City of Hamilton's report, ready to sign. The first 3 reports are free.</p>
+        </div>
+        <a class="open" href="/hamilton-backflow-form/">Open the form</a>
+      </li>
+    </ul>
   </section>
-  <p>Questions? Email <a href="mailto:ppotpo@gmail.com">ppotpo@gmail.com</a>.</p>
+
+  <section class="ask">
+    <h2>What do you have to do over and over?</h2>
+    <p>Tell me about the job, in any trade or business. If I can make a tool for it, I'll tell you. Email <a href="mailto:ppotpo@gmail.com?subject=Work%20I%20keep%20repeating">ppotpo@gmail.com</a>.</p>
+  </section>
 </main>
 </body>
 </html>
